@@ -11,8 +11,6 @@ import {
 } from "./task-service.js";
 import { searchTasks } from "./task-extra.js";
 
-// ---------- Вспомогательные функции вывода (только отображение) ----------
-
 function printStats(tasks) {
   const { total, completed, pending, progress } = getTaskStats(tasks);
   console.log(`Всего: ${total}; выполнено: ${completed}; осталось: ${pending}`);
@@ -27,8 +25,6 @@ function printIds(tasks) {
   console.log(`Идентификаторы: [${tasks.map((task) => task.id).join(", ")}]`);
 }
 
-// Применяет результат операции: при успехе возвращает новый список,
-// при ошибке выводит сообщение и возвращает прежнее состояние.
 function applyResult(label, currentTasks, result) {
   console.log(`\n--- ${label} ---`);
   if (result.ok) {
@@ -43,12 +39,10 @@ function applyResult(label, currentTasks, result) {
   return currentTasks;
 }
 
-// Снимок полей для проверки неизменности исходного массива.
+
 function snapshot(tasks) {
   return JSON.stringify(tasks);
 }
-
-// ================= Общий сценарий (раздел 6.5) =================
 
 console.log("========== ОБЩИЙ СЦЕНАРИЙ ==========");
 const demoBefore = snapshot(demoTasks);
@@ -82,7 +76,6 @@ currentTasks = applyResult(
   removeTask(currentTasks, 7),
 );
 
-// Обработка отказов: состояние не должно измениться.
 currentTasks = applyResult(
   "Отказ: повторное добавление id 20",
   currentTasks,
@@ -107,7 +100,6 @@ console.log("\n--- Проверка неизменности demoTasks ---");
 console.table(demoTasks);
 console.log("demoTasks не изменён:", snapshot(demoTasks) === demoBefore);
 
-// ================= Индивидуальный вариант (раздел 7) =================
 
 console.log(`\n========== ИНДИВИДУАЛЬНЫЙ ВАРИАНТ ${variantNumber} ==========`);
 const variantBefore = snapshot(variantTasks);

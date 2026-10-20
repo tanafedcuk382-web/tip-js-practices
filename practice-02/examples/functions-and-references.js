@@ -13,7 +13,7 @@ console.log("Эксперимент 1. Параметры и возвращае�
 console.log("Эксперимент 2. Тело стрелочной функции");
 {
   // Исходно был пропущен return: тело в фигурных скобках без return
-  // возвращает undefined. Исправлено — добавлен явный return.
+  // возвращает undefined. Исправлено — добавлен return.
   const square = (value) => {
     return value * value;
   };

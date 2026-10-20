@@ -1,5 +1,4 @@
-// Общий контрольный набор. Для своего варианта ниже предусмотрен отдельный массив.
-// Идентификатор задачи не совпадает с её индексом в массиве.
+
 export const demoTasks = [
   { id: 1, title: "Изучить функции", completed: true, priority: "medium" },
   { id: 4, title: "Подготовить модель задач", completed: false, priority: "high" },
@@ -7,9 +6,6 @@ export const demoTasks = [
   { id: 10, title: "Оформить README", completed: true, priority: "medium" },
 ];
 
-// Индивидуальный вариант 8: «Оформление технической документации».
-// K = 3 — выполнены первые три задачи, остальные — нет.
-// Приоритет новой задачи id = 80 — "low".
 export const variantNumber = 8;
 export const variantTasks = [
   { id: 11, title: "Собрать требования к документации", completed: true, priority: "high" },
