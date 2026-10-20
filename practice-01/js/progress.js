@@ -19,7 +19,7 @@ if (typeof totalTasks !== "number" || typeof completedTasks !== "number") {
   console.log("Задач пока нет");
 } else {
   const remainingTasks = totalTasks - completedTasks;
-  const progress = (completedTasks / totalTasks) * 100;
+  const progress = ((completedTasks / totalTasks) * 100).toFixed(1);
 
   let status;
   if (completedTasks === 0) {
