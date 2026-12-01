@@ -179,7 +179,7 @@ await check("Корректная форма создаёт задачу с се
   change(doc, "#task-priority", "high");
   change(doc, "#task-category", "2");
   submit(doc, "#task-form");
-  await waitFor(() => requireNode(doc, '[data-task-id="35"]'), "Задача не появилась");
+  await waitFor(() => doc.querySelector('[data-task-id="35"]'), "Задача не появилась");
   same(requireNode(doc, '[data-task-id="35"] .task-title').textContent, "Подключить браузер");
   same(requireNode(doc, "#task-title").value, "");
   same(requireNode(doc, "#task-total").textContent, "13");
@@ -191,7 +191,7 @@ await check("Ошибки формы не отправляют запрос и �
   change(doc, "#task-priority", "low");
   change(doc, "#task-category", "1");
   submit(doc, "#task-form");
-  await waitFor(() => requireNode(doc, "#task-title-error").textContent, "Ошибка title не показана");
+  await waitFor(() => doc.querySelector("#task-title-error")?.textContent, "Ошибка title не показана");
   same(visibleIds(doc).length, 12);
   same(requireNode(doc, "#task-title").getAttribute("aria-invalid"), "true");
 });
@@ -206,7 +206,7 @@ await check("Редактирование заполняет форму и со�
   change(doc, "#task-priority", "low");
   change(doc, "#task-category", "1");
   submit(doc, "#task-form");
-  await waitFor(() => requireNode(doc, '[data-task-id="4"] .task-title').textContent === "Обновить модель задач", "Изменения не появились");
+  await waitFor(() => doc.querySelector('[data-task-id="4"] .task-title')?.textContent === "Обновить модель задач", "Изменения не появились");
   same(requireNode(doc, '[data-task-id="4"] .task-category').textContent, "Учёба");
   same(requireNode(doc, "#form-submit").textContent, "Добавить задачу");
 });
@@ -225,7 +225,7 @@ await check("Смена статуса подтверждается сервер
   const card = requireNode(doc, '[data-task-id="4"]');
   assert(!card.classList.contains("is-completed"));
   click(doc, '[data-task-id="4"] [data-action="toggle"]');
-  await waitFor(() => requireNode(doc, '[data-task-id="4"]').classList.contains("is-completed"), "Статус не изменился");
+  await waitFor(() => doc.querySelector('[data-task-id="4"]')?.classList.contains("is-completed"), "Статус не изменился");
   const payload = await (await fetch(`${API_URL}/tasks/4`)).json();
   assert(payload.data.completed, "Статус не сохранился на сервере");
 });
