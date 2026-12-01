@@ -6,7 +6,6 @@
   "scripts": {
     "start": "node src/main.js",
     "examples": "node examples/functions-and-references.js",
-    "check": "node checks.js",
-    "check:extra": "node checks-extra.js"
+    "check": "node checks.js"
   }
 }

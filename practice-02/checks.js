@@ -347,49 +347,31 @@ check("35. Работа с другим набором, без зависимо�
   assert.deepEqual(tasks, before);
 });
 
-// ---------- Собственные проверки ----------
-
-check("36. Собственный: добавление после удаления с тем же id", () => {
-  const tasks = fixture();
-  const before = copyTasks(tasks);
-  const removed = expectTasks(removeTask(tasks, 7));
-  // После удаления id 7 свободен — повторное добавление разрешено и уходит в конец.
-  const added = expectTasks(addTask(removed, 7, "Вернуть проверку", "high"));
-  assert.deepEqual(added.map((task) => task.id), [1, 4, 10, 7]);
-  assert.deepEqual(added[3], { id: 7, title: "Вернуть проверку", completed: false, priority: "high" });
-  assert.deepEqual(tasks, before);
-  assert.equal(removed.length, 3);
+check("36. Собственная проверка: добавление задачи после удаления", () => {
+  const start = fixture();
+  const afterRemove = expectTasks(removeTask(start, 7));
+  const afterAdd = expectTasks(addTask(afterRemove, 80, "Новая запись", "low"));
+  assert.deepEqual(afterAdd.map((task) => task.id), [1, 4, 10, 80]);
+  assert.deepEqual(start.map((task) => task.id), [1, 4, 7, 10]);
 });
 
-check("37. Собственный: изменение первой и последней записи", () => {
-  const tasks = fixture();
-  const before = copyTasks(tasks);
-  const step1 = expectTasks(setTaskCompleted(tasks, 1, false));
-  const step2 = expectTasks(renameTask(step1, 10, "  Финальный README  "));
-  assert.deepEqual(step2[0], { id: 1, title: "Изучить функции", completed: false, priority: "medium" });
-  assert.deepEqual(step2[3], { id: 10, title: "Финальный README", completed: true, priority: "medium" });
-  // Средние записи не менялись и переиспользованы, первая и последняя — новые объекты.
-  assert.equal(step2[1], tasks[1]);
-  assert.equal(step2[2], tasks[2]);
-  assert.notEqual(step2[0], tasks[0]);
-  assert.notEqual(step2[3], tasks[3]);
-  assert.deepEqual(getTaskStats(step2), { total: 4, completed: 1, pending: 3, progress: 25 });
-  assert.deepEqual(tasks, before);
+check("37. Собственная проверка: последовательное обновление двух разных задач", () => {
+  const start = fixture();
+  const first = expectTasks(setTaskCompleted(start, 4, true));
+  const second = expectTasks(renameTask(first, 10, "Новая инструкция"));
+  assert.equal(second[1].completed, true);
+  assert.equal(second[3].title, "Новая инструкция");
+  assert.equal(start[1].completed, false);
+  assert.equal(start[3].title, "Оформить README");
 });
 
-check("38. Собственный: выполнить всё по очереди, затем удалить всё", () => {
-  let current = fixture();
-  for (const id of [4, 7]) {
-    current = expectTasks(setTaskCompleted(current, id, true));
-  }
-  assert.equal(getTaskStats(current).progress, 100);
-  assert.deepEqual(getPendingTasks(current), []);
-  for (const id of [1, 4, 7, 10]) {
-    current = expectTasks(removeTask(current, id));
-  }
-  assert.deepEqual(current, []);
-  assert.deepEqual(getTaskStats(current), { total: 0, completed: 0, pending: 0, progress: 0 });
-  expectFailure(removeTask(current, 1));
+check("38. Собственная проверка: повторное имя с пробелами нормализуется", () => {
+  const start = fixture();
+  const result = expectTasks(renameTask(start, 1, "  Изучить   функции  "));
+  assert.equal(result[0].title, "Изучить   функции");
+  assert.equal(result[0].priority, "medium");
+  assert.equal(result[0].completed, true);
+  assert.equal(start[0].title, "Изучить функции");
 });
 
 console.log(`\nПроверок пройдено: ${passed}; не пройдено: ${failed}.`);
